@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Image</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-cream: #F5F0EB;
+            --green-deep: #2C4A3E;
+            --green-mid: #3D6B5C;
+            --terracotta: #C4784A;
+            --terracotta-light: #D4926A;
+            --cream-dark: #E8E0D8;
+            --text-dark: #2C2C2C;
+            --text-body: #4A4A4A;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-body);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-dark);
+        }
+
+        a {
+            color: var(--terracotta);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: color 0.3s ease, opacity 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--terracotta-light);
+            opacity: 0.8;
+        }
+
+        .hero {
+            background-color: var(--green-deep);
+            padding: 100px 40px 80px;
+            text-align: center;
+        }
+
+        .hero-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--terracotta);
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: var(--bg-cream);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: var(--cream-dark);
+            margin-bottom: 40px;
+        }
+
+        .accent-bar {
+            width: 80px;
+            height: 4px;
+            background-color: var(--terracotta);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .about {
+            padding: 100px 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            color: var(--text-body);
+        }
+
+        .projects {
+            padding: 60px 40px 100px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .projects h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .projects-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .project-card {
+            flex: 1 1 300px;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(44, 74, 62, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(44, 74, 62, 0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .project-image-gradient-1 {
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--terracotta-light) 50%, var(--cream-dark) 100%);
+        }
+
+        .project-image-gradient-2 {
+            background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-deep) 60%, #1a2e26 100%);
+        }
+
+        .project-content {
+            padding: 30px;
+        }
+
+        .project-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .project-content p {
+            font-size: 0.95rem;
+            color: var(--text-body);
+        }
+
+        .contact {
+            background-color: var(--green-deep);
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: var(--bg-cream);
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .contact-links a {
+            font-size: 1.1rem;
+            color: var(--terracotta-light);
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        .contact-links a:hover {
+            color: white;
+        }
+
+        @media (max-width: 700px) {
+            .hero {
+                padding: 70px 24px 60px;
+            }
+
+            .hero-avatar {
+                width: 160px;
+                height: 160px;
+            }
+
+            .about,
+            .projects,
+            .contact {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .projects-grid {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <img src="idk2.png" alt="Profile photo" class="hero-avatar">
+        <h1>Random Image</h1>
+        <p class="hero-tagline">This is an image.</p>
+        <div class="accent-bar"></div>
+    </section>
+
+    <section class="about">
+        <h2>About</h2>
+        <p>This is a website with an image. The site showcases various projects and work completed across modeling, data analysis, and conceptual design. Built with attention to clarity and visual presentation, it reflects an interest in both technical rigor and aesthetic consideration.</p>
+    </section>
+
+    <section class="projects">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+            <article class="project-card">
+                <img src="idk2.png" alt="Burgh Threads project" class="project-image">
+                <div class="project-content">
+                    <h3>Burgh Threads</h3>
+                    <p>Modeling and simulation project.</p>
+                </div>
+            </article>
+            <article class="project-card">
+                <div class="project-image project-image-gradient-1"></div>
+                <div class="project-content">
+                    <h3>Tariff Mitigation</h3>
+                    <p>Excel Model.</p>
+                </div>
+            </article>
+            <article class="project-card">
+                <div class="project-image project-image-gradient-2"></div>
+                <div class="project-content">
+                    <h3>Liver Bioreactor</h3>
+                    <p>Conceptual bioreactor for a liver.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="contact">
+        <h2>Contact</h2>
+        <div class="contact-links">
+            <a href="mailto:dfsg@gmail.com">dfsg@gmail.com</a>
+            <a href="https://github.com/">GitHub</a>
+        </div>
+    </section>
+
+</body>
+</html>
